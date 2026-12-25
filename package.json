@@ -1,0 +1,17 @@
+{
+  "name": "website-sbom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Writes an SPDX document from composer.lock, package-lock.json or a WordPress plugin list, and lists known vulnerabilities",
+  "keywords": ["sbom", "spdx", "wordpress", "composer", "vulnerabilities"],
+  "homepage": "https://arabyhost.com/en/tools/sbom-generator/",
+  "repository": { "type": "git", "url": "git+https://github.com/arabyhost/website-sbom.git" },
+  "license": "MIT",
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com/en/)",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "bin": { "website-sbom": "bin/website-sbom.mjs" },
+  "files": ["dist", "bin"],
+  "engines": { "node": ">=20" },
+  "scripts": { "build": "node build/build.mjs", "test": "node --test test/*.test.mjs" }
+}

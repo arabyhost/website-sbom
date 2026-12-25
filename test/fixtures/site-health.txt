@@ -1,0 +1,43 @@
+`
+### wp-core ###
+
+version: 6.4.1
+site_language: ar
+user_language: ar
+timezone: Africa/Cairo
+permalink: /%postname%/
+https_status: true
+home_url: https://shop.example.com
+site_url: https://shop.example.com
+
+### wp-dropins (1) ###
+
+advanced-cache.php: true
+
+### wp-active-theme ###
+
+name: Astra (astra)
+version: 4.6.0
+author: Brainstorm Force
+author_website: https://wpastra.com/about/
+
+### wp-themes-inactive (1) ###
+
+Twenty Twenty-Four (twentytwentyfour): version: 1.0, author: the WordPress team, Auto-updates disabled
+
+### wp-plugins-active (4) ###
+
+Contact Form 7: version: 5.8.3, author: Takayuki Miyoshi (latest version: 6.1.4), Auto-updates disabled
+Elementor: version: 3.18.0, author: Elementor.com, Auto-updates disabled
+WooCommerce: version: 8.3.1, author: Automattic, Auto-updates disabled
+Our own shipping rules: version: 1.2, author: Shop team, Auto-updates disabled
+
+### wp-plugins-inactive (1) ###
+
+Hello Dolly: version: 1.7.2, author: Matt Mullenweg, Auto-updates disabled
+
+### wp-server ###
+
+server_architecture: Linux x86_64
+php_version: 8.1.27 64bit
+`

@@ -1,0 +1,5 @@
+name,status,update,version,update_version,auto_update
+contact-form-7,active,available,5.8.3,6.1.4,off
+elementor,active,available,3.18.0,3.34.0,off
+akismet,inactive,none,5.7.2,,off
+advanced-cache.php,dropin,none,,,off

@@ -1,0 +1,28 @@
+{
+    "_readme": ["This file locks the dependencies of your project to a known state"],
+    "content-hash": "3f5c1f9d9e5d6f6a7b8c9d0e1f2a3b4c",
+    "packages": [
+        {
+            "name": "guzzlehttp/guzzle", "version": "7.4.2",
+            "source": { "type": "git", "url": "https://github.com/guzzle/guzzle.git", "reference": "ac1ec1cd9b5624694c3a40be801d94137afb12b4" },
+            "dist": { "type": "zip", "url": "https://api.github.com/repos/guzzle/guzzle/zipball/ac1ec1cd9b5624694c3a40be801d94137afb12b4", "reference": "ac1ec1cd9b5624694c3a40be801d94137afb12b4", "shasum": "" },
+            "require": { "ext-json": "*", "guzzlehttp/psr7": "^1.8.3 || ^2.1", "php": "^7.2.5 || ^8.0", "psr/http-client-implementation": "1.0" },
+            "license": ["MIT"], "authors": [{ "name": "Graham Campbell", "email": "hello@gjcampbell.co.uk" }]
+        },
+        {
+            "name": "guzzlehttp/psr7", "version": "2.2.1",
+            "source": { "type": "git", "url": "https://github.com/guzzle/psr7.git", "reference": "c94a94f120803a18554c1805ef2e539f8285f9a2" },
+            "license": ["MIT"], "homepage": "https://docs.guzzlephp.org"
+        },
+        {
+            "name": "acme/client", "version": "v1.0.3",
+            "provide": { "psr/http-client-implementation": "1.0" },
+            "dist": { "type": "zip", "url": "https://packages.example.com/acme-client-1.0.3.zip", "shasum": "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12" },
+            "license": ["GPL-2.0-or-later", "proprietary"]
+        }
+    ],
+    "packages-dev": [
+        { "name": "phpunit/phpunit", "version": "10.5.0", "license": ["BSD-3-Clause"] }
+    ],
+    "aliases": [], "minimum-stability": "stable", "platform": { "php": "^8.1" }, "plugin-api-version": "2.6.0"
+}

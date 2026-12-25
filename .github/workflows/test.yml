@@ -1,0 +1,56 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+  spdx:
+    name: The SPDX project's own validators accept every document
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: pip install spdx-tools==0.8.3
+      - name: Write the documents
+        run: |
+          mkdir out
+          for f in composer.lock package-lock.json site-health.txt plugins.csv; do
+            node bin/website-sbom.mjs -n example.com --organization ArabyHost -o "out/$f.spdx.json" "test/fixtures/$f"
+            node bin/website-sbom.mjs -n example.com --organization ArabyHost -f tag-value -o "out/$f.spdx" "test/fixtures/$f"
+          done
+          npm pack --silent n8n-workflow@2.0.0 && tar xzf n8n-workflow-*.tgz && cd package && npm install --package-lock-only --ignore-scripts --silent && cd ..
+          node bin/website-sbom.mjs -o out/large.spdx.json package/package-lock.json
+          node bin/website-sbom.mjs -f tag-value -o out/large.spdx package/package-lock.json
+          ls -la out
+      - name: spdx-tools for Python
+        run: for f in out/*; do echo "$f"; pyspdxtools -i "$f"; done
+      - name: tools-java
+        run: |
+          gh release download --repo spdx/tools-java --pattern '*jar-with-dependencies.jar' --pattern 'tools-java-*.zip' --dir java || gh release download --repo spdx/tools-java --dir java
+          ls -la java
+          cd java && for z in *.zip; do [ -f "$z" ] && unzip -qo "$z"; done; cd ..
+          jar=$(find java -name '*jar-with-dependencies.jar' | head -1)
+          for f in out/*; do echo "$f"; java -jar "$jar" Verify "$f" | tee answer.txt; grep -q "This SPDX Document is valid" answer.txt; done
+        env:
+          GH_TOKEN: ${{ github.token }}
