@@ -127,7 +127,7 @@ function siteHealth(value        )       {
   let host = "";
   const close = () => {
     const m = /^(.*?)(?: \(([^()]+)\))?$/.exec(text(theme.name));
-    if (m?.[1] && text(theme.version)) parts.push(plugin(m[2] ?? m[1], text(theme.version), { kind: "wordpress-theme", unnamed: !m[2], maker: text(theme.author) || undefined }));
+    if (m?.[1] && text(theme.version)) parts.push(plugin(m[2] ?? m[1], text(theme.version), { kind: "wordpress-theme", unnamed: !m[2], title: m[2] ? m[1] : undefined, maker: text(theme.author) || undefined }));
     theme = {};
   };
   for (const row of value.split(/\r?\n/)) {
